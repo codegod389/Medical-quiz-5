@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Physiology Part 1: Comprehensive Quiz</title>
+    <style>
+        :root {
+            --primary: #2d3748;
+            --secondary: #4a5568;
+            --accent: #718096;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --sympathetic-color: #e53e3e;
+            --parasympathetic-color: #4299e1;
+            --cranial-color: #9f7aea;
+            --sacral-color: #48bb78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(45, 55, 72, 0.9), rgba(74, 85, 104, 0.9)), 
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nervous-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--parasympathetic-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sympathetic-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--sympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .parasympathetic-note {
+            background: linear-gradient(to right, #ebf8ff, #bee3f8);
+            border-left: 5px solid var(--parasympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cranial-note {
+            background: linear-gradient(to right, #faf5ff, #e9d8fd);
+            border-left: 5px solid var(--cranial-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sacral-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--sacral-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .peripheral-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sympathetic-color), var(--primary));
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nervous-icon">🩸</div>
+            <h1>Blood Physiology Part 1: Comprehensive Quiz</h1>
+            <p class="subtitle">69 Questions Covering Body Fluids, Plasma Proteins, Hemoglobin & Iron Metabolism</p>
+            <div class="difficulty-badge">ADVANCED HEMATOLOGY & PHYSIOLOGY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">69</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Body Fluids</div>
+                <div class="info-label">Compartments</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Plasma</div>
+                <div class="info-label">Proteins</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Hemoglobin</div>
+                <div class="info-label">Metabolism</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Guyton & Hall Textbook of Medical Physiology</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Blood Physiology Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/69</div>
+                <p>Comprehensive Coverage of Body Fluids, Plasma Proteins, Hemoglobin & Iron Metabolism</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 69 Comprehensive questions on Blood Physiology Part 1
+        const quizData = [
+            // Questions 1-20: Body Fluids Compartments
+            {
+                question: "The average total body water (TBW) percentage in a healthy young adult male is approximately:",
+                options: [
+                    "40% of body weight",
+                    "50% of body weight",
+                    "60% of body weight",
+                    "70% of body weight"
+                ],
+                correct: 2,
+                explanation: "TBW is about 60% of body weight in young adult males, 50% in females (due to higher body fat), and up to 75% in infants."
+            },
+            {
+                question: "Intracellular fluid (ICF) constitutes approximately what percentage of total body water?",
+                options: [
+                    "One-third (33%)",
+                    "Two-thirds (67%)",
+                    "One-half (50%)",
+                    "Three-fourths (75%)"
+                ],
+                correct: 1,
+                explanation: "ICF accounts for about 2/3 (40% of body weight) of TBW, while extracellular fluid (ECF) accounts for 1/3 (20% of body weight)."
+            },
+            {
+                question: "Which of the following is NOT a component of extracellular fluid (ECF)?",
+                options: [
+                    "Interstitial fluid",
+                    "Plasma",
+                    "Transcellular fluid",
+                    "Cytosol"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Cytosol is intracellular fluid. ECF includes interstitial fluid (75% of ECF), plasma (25% of ECF), and transcellular fluids (CSF, synovial, peritoneal, pleural, pericardial, etc.)."
+            },
+            {
+                question: "The major cation in extracellular fluid is:",
+                options: [
+                    "Potassium (K⁺)",
+                    "Sodium (Na⁺)",
+                    "Calcium (Ca²⁺)",
+                    "Magnesium (Mg²⁺)"
+                ],
+                correct: 1,
+                explanation: "Na⁺ is the primary extracellular cation (~142 mEq/L). K⁺ is the primary intracellular cation (~140 mEq/L inside cells, ~4 mEq/L in ECF)."
+            },
+            {
+                question: "The major anion in intracellular fluid is:",
+                options: [
+                    "Chloride (Cl⁻)",
+                    "Bicarbonate (HCO₃⁻)",
+                    "Phosphate (HPO₄²⁻) and proteins",
+                    "Sulfate (SO₄²⁻)"
+                ],
+                correct: 2,
+                explanation: "ICF contains high concentrations of phosphate and proteins as anions. ECF contains Cl⁻ and HCO₃⁻ as major anions."
+            },
+            {
+                question: "The Donnan effect explains:",
+                options: [
+                    "Distribution of ions across capillary walls",
+                    "Distribution of ions across cell membranes",
+                    "Osmotic pressure due to plasma proteins",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Gibbs-Donnan equilibrium: impermeant proteins inside cells/capillaries affect distribution of permeable ions, creating electrical and osmotic gradients."
+            },
+            {
+                question: "The normal osmolality of body fluids is approximately:",
+                options: [
+                    "150 mOsm/kg H₂O",
+                    "290 mOsm/kg H₂O",
+                    "450 mOsm/kg H₂O",
+                    "600 mOsm/kg H₂O"
+                ],
+                correct: 1,
+                explanation: "Normal plasma osmolality = 285-295 mOsm/kg H₂O, maintained primarily by Na⁺ and its anions. ICF and ECF are in osmotic equilibrium."
+            },
+            {
+                question: "Edema results from increased interstitial fluid due to:",
+                options: [
+                    "Increased capillary hydrostatic pressure",
+                    "Decreased plasma oncotic pressure",
+                    "Increased capillary permeability",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Edema: imbalance in Starling forces: ↑ capillary pressure (heart failure), ↓ oncotic pressure (hypoproteinemia), ↑ permeability (inflammation), or lymphatic obstruction."
+            },
+            {
+                question: "The interstitial fluid volume is approximately:",
+                options: [
+                    "5% of body weight",
+                    "12% of body weight",
+                    "20% of body weight",
+                    "30% of body weight"
+                ],
+                correct: 1,
+                explanation: "Interstitial fluid = ~12% body weight (3/4 of ECF). Plasma = ~4% body weight (1/4 of ECF). Total ECF = ~20% body weight."
+            },
+            {
+                question: "Transcellular fluid includes all EXCEPT:",
+                options: [
+                    "Cerebrospinal fluid",
+                    "Synovial fluid",
+                    "Aqueous humor",
+                    "Plasma"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Transcellular fluids are specialized secretions: CSF, synovial, pleural, pericardial, peritoneal, aqueous humor, bile, digestive secretions. Plasma is part of ECF but not transcellular."
+            },
+            {
+                question: "The major force causing filtration at the arterial end of capillaries is:",
+                options: [
+                    "Plasma oncotic pressure",
+                    "Interstitial fluid hydrostatic pressure",
+                    "Capillary hydrostatic pressure",
+                    "Interstitial fluid oncotic pressure"
+                ],
+                correct: 2,
+                explanation: "Starling forces: filtration at arterial end driven by capillary hydrostatic pressure (~35 mmHg) exceeding net reabsorptive forces (oncotic pressure ~25 mmHg)."
+            },
+            {
+                question: "The major force causing reabsorption at the venous end of capillaries is:",
+                options: [
+                    "Plasma oncotic pressure",
+                    "Interstitial fluid hydrostatic pressure",
+                    "Capillary hydrostatic pressure",
+                    "Interstitial fluid oncotic pressure"
+                ],
+                correct: 0,
+                explanation: "At venous end, capillary hydrostatic pressure drops (~15 mmHg) while plasma oncotic pressure (~25 mmHg) dominates, causing net reabsorption."
+            },
+            {
+                question: "The normal hematocrit in adult males is approximately:",
+                options: [
+                    "25-35%",
+                    "35-45%",
+                    "40-50%",
+                    "50-60%"
+                ],
+                correct: 2,
+                explanation: "Hematocrit (packed cell volume): males 40-50%, females 36-46%. Represents percentage of blood volume occupied by RBCs."
+            },
+            {
+                question: "Which hormone is most important in regulating ECF osmolality?",
+                options: [
+                    "Aldosterone",
+                    "Antidiuretic hormone (ADH)",
+                    "Atrial natriuretic peptide",
+                    "Cortisol"
+                ],
+                correct: 1,
+                explanation: "ADH (vasopressin) regulates water balance by increasing water reabsorption in collecting ducts when osmolality increases or blood volume decreases."
+            },
+            {
+                question: "Which hormone is most important in regulating ECF volume?",
+                options: [
+                    "Aldosterone",
+                    "Antidiuretic hormone",
+                    "Atrial natriuretic peptide",
+                    "Both A and C"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "ECF volume regulated by aldosterone (↑ Na⁺ reabsorption) and ANP (↑ Na⁺ excretion). ADH regulates water, affecting osmolality more than volume."
+            },
+            {
+                question: "The blood volume in a 70 kg man is approximately:",
+                options: [
+                    "3 liters",
+                    "5 liters",
+                    "7 liters",
+                    "10 liters"
+                ],
+                correct: 1,
+                explanation: "Blood volume = ~70 mL/kg (5 L in 70 kg person). Plasma volume = ~40 mL/kg (3 L), RBC volume = ~30 mL/kg (2 L)."
+            },
+            {
+                question: "Third spacing refers to:",
+                options: [
+                    "Movement of fluid into transcellular spaces",
+                    "Movement of fluid into interstitial spaces",
+                    "Movement of fluid into non-functional compartments",
+                    "Movement of fluid into cells"
+                ],
+                correct: 2,
+                explanation: "Third spacing: fluid accumulation in non-functional compartments (e.g., peritoneal cavity in ascites, pleural space in effusion), not readily available for circulation."
+            },
+            {
+                question: "The reflection coefficient (σ) in Starling's equation:",
+                options: [
+                    "Measures capillary permeability to proteins",
+                    "Is 1 for completely impermeable capillaries",
+                    "Is 0 for freely permeable capillaries",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Reflection coefficient: σ=1 (impermeable to proteins, normal capillaries), σ=0 (freely permeable, as in inflammation). Normal capillaries have σ~0.9 for proteins."
+            },
+            {
+                question: "Isotonic fluid loss results primarily in:",
+                options: [
+                    "Decreased ECF volume only",
+                    "Decreased ICF volume only",
+                    "Decreased both ECF and ICF",
+                    "Increased plasma osmolality"
+                ],
+                correct: 0,
+                explanation: "Isotonic loss (e.g., hemorrhage, diarrhea) decreases ECF volume only. ICF volume unchanged because no osmotic gradient exists."
+            },
+            {
+                question: "Pure water loss (dehydration) results in:",
+                options: [
+                    "Increased ECF osmolality",
+                    "Shift of water from ICF to ECF",
+                    "Decreased both ECF and ICF volumes",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Water loss increases ECF osmolality → water moves from ICF to ECF → both compartments decrease volume, but ICF decreases proportionally more."
+            },
+            {
+                question: "The primary determinant of plasma osmolality is:",
+                options: [
+                    "Glucose concentration",
+                    "Urea concentration",
+                    "Sodium concentration",
+                    "Protein concentration"
+                ],
+                correct: 2,
+                explanation: "Plasma osmolality = 2[Na⁺] + [glucose]/18 + [BUN]/2.8. Since Na⁺ and its anions account for ~90% of osmotic activity, Na⁺ is primary determinant."
+            },
+
+            // Questions 21-40: Plasma Proteins
+            {
+                question: "The normal total plasma protein concentration is approximately:",
+                options: [
+                    "3-4 g/dL",
+                    "6-8 g/dL",
+                    "9-10 g/dL",
+                    "11-12 g/dL"
+                ],
+                correct: 1,
+                explanation: "Total plasma proteins = 6-8 g/dL. Albumin = 3.5-5.0 g/dL, globulins = 2.5-3.5 g/dL, fibrinogen = 0.2-0.4 g/dL."
+            },
+            {
+                question: "The most abundant plasma protein is:",
+                options: [
+                    "Alpha-globulin",
+                    "Beta-globulin",
+                    "Gamma-globulin",
+                    "Albumin"
+                ],
+                correct: 3,
+                explanation: "Albumin constitutes ~60% of total plasma proteins and provides ~80% of plasma oncotic pressure due to its high concentration and low molecular weight."
+            },
+            {
+                question: "Plasma oncotic pressure is primarily determined by:",
+                options: [
+                    "Albumin",
+                    "Globulins",
+                    "Fibrinogen",
+                    "All equally"
+                ],
+                correct: 0,
+                explanation: "Albumin contributes ~75-80% of normal plasma oncotic pressure (25 mmHg) because: high concentration, low molecular weight (69 kDa), and negative charge."
+            },
+            {
+                question: "Which plasma protein is primarily responsible for iron transport?",
+                options: [
+                    "Albumin",
+                    "Transferrin",
+                    "Haptoglobin",
+                    "Ceruloplasmin"
+                ],
+                correct: 1,
+                explanation: "Transferrin transports iron in plasma (each binds 2 Fe³⁺ ions). Ferritin stores iron intracellularly, while hemosiderin is long-term storage form."
+            },
+            {
+                question: "Which plasma protein binds free hemoglobin released from hemolyzed RBCs?",
+                options: [
+                    "Albumin",
+                    "Transferrin",
+                    "Haptoglobin",
+                    "Hemopexin"
+                ],
+                correct: 2,
+                explanation: "Haptoglobin binds free hemoglobin (Hb) to form Hp-Hb complex, preventing renal loss of Hb and iron. Hemopexin binds free heme."
+            },
+            {
+                question: "The acute phase reactant that increases during inflammation is:",
+                options: [
+                    "Albumin",
+                    "C-reactive protein",
+                    "Transferrin",
+                    "All of the above"
+                ],
+                correct: 1,
+                explanation: "C-reactive protein (CRP) increases 1000-fold during acute inflammation. Other acute phase reactants: fibrinogen, ceruloplasmin, α1-antitrypsin, haptoglobin."
+            },
+            {
+                question: "The primary function of albumin is:",
+                options: [
+                    "Maintaining oncotic pressure",
+                    "Transport of substances",
+                    "pH buffering",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Albumin functions: maintains oncotic pressure, transports lipids, hormones, drugs, bilirubin, ions; buffers pH; provides amino acids during starvation."
+            },
+            {
+                question: "Which plasma protein deficiency causes angioedema?",
+                options: [
+                    "C1 esterase inhibitor",
+                    "Alpha-1 antitrypsin",
+                    "Antithrombin III",
+                    "Protein C"
+                ],
+                correct: 0,
+                explanation: "C1 esterase inhibitor deficiency → uncontrolled complement activation → hereditary angioedema with recurrent swelling of face, extremities, airways."
+            },
+            {
+                question: "The immunoglobulins are found in which protein fraction?",
+                options: [
+                    "Albumin",
+                    "Alpha-globulins",
+                    "Beta-globulins",
+                    "Gamma-globulins"
+                ],
+                correct: 3,
+                explanation: "Immunoglobulins (antibodies) migrate as gamma-globulins on electrophoresis. They constitute ~15% of total plasma proteins."
+            },
+            {
+                question: "Which plasma protein is a copper transporter?",
+                options: [
+                    "Transferrin",
+                    "Ceruloplasmin",
+                    "Albumin",
+                    "Haptoglobin"
+                ],
+                correct: 1,
+                explanation: "Ceruloplasmin transports ~90% of plasma copper (6-8 atoms per molecule). Albumin carries the remaining copper loosely bound."
+            },
+            {
+                question: "The primary inhibitor of plasmin (fibrinolysis) is:",
+                options: [
+                    "Antithrombin III",
+                    "Alpha-2 antiplasmin",
+                    "Protein C",
+                    "Tissue factor pathway inhibitor"
+                ],
+                correct: 1,
+                explanation: "Alpha-2 antiplasmin is the main plasmin inhibitor. Antithrombin III inhibits thrombin and other coagulation factors."
+            },
+            {
+                question: "Which plasma protein is decreased in nephrotic syndrome?",
+                options: [
+                    "All plasma proteins",
+                    "Only albumin",
+                    "Albumin and low molecular weight proteins",
+                    "Only high molecular weight proteins"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "Nephrotic syndrome: glomerular damage → loss of albumin (most significant) and other low molecular weight proteins in urine, while larger proteins retained."
+            },
+            {
+                question: "The erythrocyte sedimentation rate (ESR) increases due to elevated:",
+                options: [
+                    "Albumin",
+                    "Fibrinogen",
+                    "Hemoglobin",
+                    "Globulins"
+                ],
+                correct: 1,
+                explanation: "ESR increases with elevated acute phase reactants (fibrinogen, immunoglobulins) which promote RBC rouleaux formation and faster settling."
+            },
+            {
+                question: "Alpha-1 antitrypsin deficiency leads to:",
+                options: [
+                    "Liver cirrhosis",
+                    "Panacinar emphysema",
+                    "Both A and B",
+                    "Neither A nor B"
+                ],
+                correct: 2,
+                explanation: "α1-antitrypsin inhibits neutrophil elastase. Deficiency → uncontrolled elastase activity → lung tissue destruction (emphysema) and liver accumulation of misfolded protein → cirrhosis."
+            },
+            {
+                question: "Plasma cells produce:",
+                options: [
+                    "Albumin",
+                    "Fibrinogen",
+                    "Immunoglobulins",
+                    "Complement proteins"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "Plasma cells (differentiated B lymphocytes) synthesize and secrete immunoglobulins. Liver produces most other plasma proteins."
+            },
+            {
+                question: "The half-life of albumin in plasma is approximately:",
+                options: [
+                    "1 day",
+                    "1 week",
+                    "3 weeks",
+                    "3 months"
+                ],
+                correct: 2,
+                explanation: "Albumin half-life = 15-20 days. It's synthesized in liver at ~12-25 g/day. Short half-life proteins include clotting factors (hours), immunoglobulins (weeks)."
+            },
+            {
+                question: "Which condition causes a reversal of the albumin:globulin ratio?",
+                options: [
+                    "Cirrhosis",
+                    "Nephrotic syndrome",
+                    "Multiple myeloma",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Normal A:G ratio >1. Reversed (<1) in: cirrhosis (↓ albumin), nephrotic syndrome (↓ albumin), multiple myeloma (↑ immunoglobulins)."
+            },
+            {
+                question: "The protein that transports thyroxine (T4) is:",
+                options: [
+                    "Albumin",
+                    "Thyroxine-binding globulin (TBG)",
+                    "Transthyretin (prealbumin)",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Thyroid hormones transported by: TBG (~70%), transthyretin (~10-15%), albumin (~15-20%). Only free hormone is biologically active."
+            },
+            {
+                question: "Vitamin K-dependent coagulation factors include:",
+                options: [
+                    "Factors II, VII, IX, X",
+                    "Factors V, VIII, XI, XII",
+                    "Factors I, V, VIII, XIII",
+                    "All coagulation factors"
+                ],
+                correct: 0,
+                explanation: "Vitamin K-dependent factors: II (prothrombin), VII, IX, X, and proteins C, S, Z. Vitamin K required for γ-carboxylation of glutamic acid residues."
+            },
+            {
+                question: "Hypoproteinemia can result from all EXCEPT:",
+                options: [
+                    "Liver disease",
+                    "Malnutrition",
+                    "Renal disease",
+                    "Hyperthyroidism"
+                ],
+                correct: 3,
+                explanation: "Hypoproteinemia causes: liver disease (↓ synthesis), malnutrition (↓ amino acids), renal disease (↑ loss), burns/exfoliative dermatitis (↑ loss), malabsorption. Hyperthyroidism may cause negative nitrogen balance but not marked hypoproteinemia."
+            },
+
+            // Questions 41-69: Hemoglobin and Iron Metabolism
+            {
+                question: "The normal hemoglobin concentration in adult males is approximately:",
+                options: [
+                    "10-12 g/dL",
+                    "12-14 g/dL",
+                    "14-16 g/dL",
+                    "16-18 g/dL"
+                ],
+                correct: 2,
+                explanation: "Normal hemoglobin: males 14-16 g/dL, females 12-14 g/dL. Hematocrit roughly 3× hemoglobin value."
+            },
+            {
+                question: "Each hemoglobin molecule can carry how many oxygen molecules?",
+                options: [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                ],
+                correct: 3,
+                explanation: "Hemoglobin A (adult) has 4 heme groups, each binding 1 O₂ molecule → 4 O₂ molecules per Hb molecule. Cooperative binding gives sigmoid O₂ dissociation curve."
+            },
+            {
+                question: "The heme group in hemoglobin contains:",
+                options: [
+                    "Iron in ferric (Fe³⁺) state",
+                    "Iron in ferrous (Fe²⁺) state",
+                    "Copper",
+                    "Magnesium"
+                ],
+                correct: 1,
+                explanation: "Functional hemoglobin contains Fe²⁺ (ferrous). Methemoglobin contains Fe³⁺ (ferric) and cannot bind O₂ normally."
+            },
+            {
+                question: "Which globin chains are present in hemoglobin A (adult hemoglobin)?",
+                options: [
+                    "2 alpha, 2 beta",
+                    "2 alpha, 2 gamma",
+                    "2 alpha, 2 delta",
+                    "2 beta, 2 gamma"
+                ],
+                correct: 0,
+                explanation: "HbA = α₂β₂ (95-98% in adults). HbA₂ = α₂δ₂ (2-3%). HbF = α₂γ₂ (fetal, <1% in adults)."
+            },
+            {
+                question: "The oxygen-binding capacity of hemoglobin is approximately:",
+                options: [
+                    "1.34 mL O₂ per g Hb",
+                    "2.34 mL O₂ per g Hb",
+                    "3.34 mL O₂ per g Hb",
+                    "4.34 mL O₂ per g Hb"
+                ],
+                correct: 0,
+                explanation: "Each g Hb can carry 1.34 mL O₂ when fully saturated. Arterial blood with 15 g/dL Hb carries ~20 mL O₂/dL (1.34 × 15)."
+            },
+            {
+                question: "The Bohr effect refers to:",
+                options: [
+                    "Effect of CO₂ on O₂ affinity",
+                    "Effect of pH on O₂ affinity",
+                    "Effect of temperature on O₂ affinity",
+                    "Effect of 2,3-BPG on O₂ affinity"
+                ],
+                correct: 1,
+                explanation: "Bohr effect: ↓ pH (↑ H⁺, ↑ CO₂) decreases Hb's O₂ affinity (shifts curve right), facilitating O₂ unloading in tissues. Reverse occurs in lungs."
+            },
+            {
+                question: "2,3-Bisphosphoglycerate (2,3-BPG) binds to:",
+                options: [
+                    "Heme group",
+                    "Alpha chains",
+                    "Beta chains",
+                    "All globin chains equally"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "2,3-BPG binds to deoxyhemoglobin in central cavity between β chains, stabilizing T-state and decreasing O₂ affinity. Important adaptation to hypoxia."
+            },
+            {
+                question: "Fetal hemoglobin (HbF) has higher O₂ affinity than HbA because:",
+                options: [
+                    "Different heme structure",
+                    "Lower 2,3-BPG binding",
+                    "Different globin chains (γ instead of β)",
+                    "Higher iron content"
+                ],
+                correct: 2,
+                explanation: "HbF (α₂γ₂) binds 2,3-BPG less strongly than HbA, giving higher O₂ affinity → facilitates O₂ transfer from maternal to fetal blood in placenta."
+            },
+            {
+                question: "Carbaminohemoglobin is formed when CO₂ binds to:",
+                options: [
+                    "Heme iron",
+                    "Globin chains",
+                    "Both heme and globin",
+                    "2,3-BPG binding site"
+                ],
+                correct: 1,
+                explanation: "CO₂ binds to N-terminal amino groups of globin chains (not heme) forming carbamino compounds. This accounts for ~15-20% of CO₂ transport."
+            },
+            {
+                question: "Carbon monoxide binds to hemoglobin with affinity how many times greater than O₂?",
+                options: [
+                    "10 times",
+                    "50 times",
+                    "200 times",
+                    "250 times"
+                ],
+                correct: 3,
+                explanation: "CO affinity for Hb is ~200-250× greater than O₂. It binds to heme iron, forming carboxyhemoglobin (COHb), which shifts O₂ dissociation curve left."
+            },
+            {
+                question: "Methemoglobin contains iron in which state?",
+                options: [
+                    "Ferrous (Fe²⁺)",
+                    "Ferric (Fe³⁺)",
+                    "Ferrous and ferric mixed",
+                    "None of the above"
+                ],
+                correct: 1,
+                explanation: "Methemoglobin has Fe³⁺ (oxidized) which cannot bind O₂. Normally <1% due to methemoglobin reductase. Drugs/toxins can increase it (methemoglobinemia)."
+            },
+            {
+                question: "The average lifespan of a red blood cell is:",
+                options: [
+                    "30 days",
+                    "60 days",
+                    "90 days",
+                    "120 days"
+                ],
+                correct: 3,
+                explanation: "RBC lifespan = ~120 days. Senescent RBCs removed by macrophages in spleen, liver, bone marrow. Hemoglobin breakdown yields bilirubin."
+            },
+            {
+                question: "Heme synthesis occurs primarily in:",
+                options: [
+                    "Liver and bone marrow",
+                    "Kidney and spleen",
+                    "Lungs and heart",
+                    "Brain and muscles"
+                ],
+                correct: 0,
+                explanation: "Heme synthesis: bone marrow (for hemoglobin in RBCs) and liver (for cytochrome P450 enzymes). Rate-limiting step: ALA synthase (requires vitamin B₆)."
+            },
+            {
+                question: "The first step in heme synthesis is formation of:",
+                options: [
+                    "Porphobilinogen",
+                    "δ-aminolevulinic acid (ALA)",
+                    "Uroporphyrinogen",
+                    "Protoporphyrin IX"
+                ],
+                correct: 1,
+                explanation: "Heme synthesis: glycine + succinyl-CoA → ALA (ALA synthase, rate-limiting). Then: ALA → porphobilinogen → hydroxymethylbilane → uroporphyrinogen III → coproporphyrinogen III → protoporphyrin IX + Fe²⁺ → heme."
+            },
+            {
+                question: "Iron is absorbed primarily in:",
+                options: [
+                    "Stomach",
+                    "Duodenum and proximal jejunum",
+                    "Ileum",
+                    "Colon"
+                ],
+                correct: 1,
+                explanation: "Iron absorbed mainly in duodenum and proximal jejunum. Heme iron (from meat) better absorbed than non-heme iron. Absorption regulated by body iron stores."
+            },
+            {
+                question: "The storage form of iron in tissues is:",
+                options: [
+                    "Transferrin",
+                    "Ferritin",
+                    "Hemosiderin",
+                    "Both B and C"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Iron stored as ferritin (soluble, readily available) and hemosiderin (insoluble aggregates, long-term storage). Transferrin transports iron in plasma."
+            },
+            {
+                question: "Total body iron in a 70 kg man is approximately:",
+                options: [
+                    "1-2 g",
+                    "3-4 g",
+                    "5-6 g",
+                    "7-8 g"
+                ],
+                correct: 1,
+                explanation: "Total body iron = ~3-4 g in men, ~2-3 g in women. Distribution: hemoglobin (65-70%), storage (25-30%), myoglobin (4%), enzymes (0.1-0.2%), transport (0.1%)."
+            },
+            {
+                question: "The average daily iron loss in adult males is approximately:",
+                options: [
+                    "0.5 mg",
+                    "1 mg",
+                    "2 mg",
+                    "5 mg"
+                ],
+                correct: 1,
+                explanation: "Basal iron loss = ~1 mg/day (men, postmenopausal women). Premenopausal women lose additional ~0.5-1 mg/day via menstruation (total ~1.5-2 mg/day)."
+            },
+            {
+                question: "Hepcidin regulates iron metabolism by:",
+                options: [
+                    "Increasing iron absorption",
+                    "Decreasing iron absorption",
+                    "Increasing iron release from stores",
+                    "Decreasing hemoglobin synthesis"
+                ],
+                correct: 1,
+                explanation: "Hepcidin (liver hormone) inhibits ferroportin (iron exporter on enterocytes and macrophages) → decreases iron absorption and release from stores. Increased in inflammation (anemia of chronic disease)."
+            },
+            {
+                question: "Transferrin saturation normally is:",
+                options: [
+                    "10-20%",
+                    "20-45%",
+                    "50-70%",
+                    "70-90%"
+                ],
+                correct: 1,
+                explanation: "Normal transferrin saturation = 20-45%. Increased in hemochromatosis (>45-50%), decreased in iron deficiency (<15-20%)."
+            },
+            {
+                question: "Iron deficiency anemia is characterized by:",
+                options: [
+                    "Microcytic, hypochromic RBCs",
+                    "Increased serum ferritin",
+                    "Increased transferrin saturation",
+                    "All of the above"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Iron deficiency: microcytic hypochromic anemia, ↓ serum ferritin, ↑ TIBC, ↓ transferrin saturation, ↑ free erythrocyte protoporphyrin, absent marrow iron stores."
+            },
+            {
+                question: "Anemia of chronic disease is characterized by:",
+                options: [
+                    "Microcytic, hypochromic RBCs",
+                    "Increased serum ferritin",
+                    "Decreased TIBC",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Anemia of chronic disease: normocytic or microcytic, ↓ serum iron, ↓ TIBC, normal or ↑ ferritin, normal or ↑ marrow iron stores. Due to ↑ hepcidin from inflammation."
+            },
+            {
+                question: "Hemochromatosis is characterized by:",
+                options: [
+                    "Increased iron absorption",
+                    "Increased transferrin saturation",
+                    "Increased serum ferritin",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Hemochromatosis (HFE gene mutation): ↑ iron absorption → ↑ transferrin saturation (>50%), ↑ serum ferritin, iron deposition in liver, pancreas, heart, skin, joints."
+            },
+            {
+                question: "The breakdown product of heme is:",
+                options: [
+                    "Bilirubin",
+                    "Urobilinogen",
+                    "Stercobilin",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Heme breakdown: heme → biliverdin (green) → unconjugated bilirubin (indirect) → conjugated in liver → bile → urobilinogen → stercobilin (brown feces) or urobilin (yellow urine)."
+            },
+            {
+                question: "Unconjugated (indirect) bilirubin is:",
+                options: [
+                    "Water-soluble",
+                    "Albumin-bound in plasma",
+                    "Excreted in urine",
+                    "Formed in the liver"
+                ],
+                correct: 1,
+                explanation: "Unconjugated bilirubin: insoluble, transported bound to albumin, not filtered by kidneys. Conjugated bilirubin: water-soluble, excreted in bile, can appear in urine if elevated."
+            },
+            {
+                question: "Jaundice occurs when plasma bilirubin exceeds:",
+                options: [
+                    "0.5 mg/dL",
+                    "1.0 mg/dL",
+                    "2.0 mg/dL",
+                    "3.0 mg/dL"
+                ],
+                correct: 2,
+                explanation: "Jaundice (icterus) visible when total bilirubin >2-2.5 mg/dL. Normal = 0.2-1.0 mg/dL (mostly unconjugated)."
+            },
+            {
+                question: "Hemolytic jaundice is characterized by:",
+                options: [
+                    "Increased unconjugated bilirubin",
+                    "Increased urine urobilinogen",
+                    "Dark stools",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Hemolytic jaundice: ↑ unconjugated bilirubin (indirect), ↑ urine urobilinogen (more bilirubin reaching gut), no bilirubin in urine (acholuric), dark stools."
+            },
+            {
+                question: "Obstructive jaundice is characterized by:",
+                options: [
+                    "Increased conjugated bilirubin",
+                    "Bilirubin in urine (dark)",
+                    "Clay-colored stools",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Obstructive jaundice: ↑ conjugated (direct) bilirubin, bilirubinuria (dark urine), ↓ stool urobilinogen (clay-colored stools), pruritus from bile salt deposition."
+            },
+            {
+                question: "Sickle cell anemia results from mutation in:",
+                options: [
+                    "Alpha-globin gene",
+                    "Beta-globin gene",
+                    "Gamma-globin gene",
+                    "Delta-globin gene"
+                ],
+                correct: 1,
+                explanation: "Sickle cell disease: point mutation in β-globin gene (Glu→Val at position 6). HbS polymerizes when deoxygenated → sickle-shaped RBCs → hemolysis, vaso-occlusion."
+            },
+            {
+                question: "Thalassemias are caused by:",
+                options: [
+                    "Abnormal hemoglobin structure",
+                    "Decreased globin chain synthesis",
+                    "Abnormal heme synthesis",
+                    "Iron deficiency"
+                ],
+                correct: 1,
+                explanation: "Thalassemias: quantitative defects in globin chain synthesis. α-thalassemia: ↓ α-chains. β-thalassemia: ↓ β-chains. Excess unmatched chains precipitate → ineffective erythropoiesis, hemolysis."
+            },
+            {
+                question: "Aplastic anemia involves:",
+                options: [
+                    "Decreased RBC production only",
+                    "Decreased RBC, WBC, platelet production",
+                    "Increased RBC destruction",
+                    "Iron deficiency"
+                ],
+                correct: 1,
+                explanation: "Aplastic anemia: bone marrow failure → pancytopenia (↓ RBCs, WBCs, platelets). Causes: idiopathic, drugs, chemicals, radiation, viruses, inherited (Fanconi anemia)."
+            },
+            {
+                question: "The oxygen-hemoglobin dissociation curve shifts to the right with:",
+                options: [
+                    "Increased temperature",
+                    "Increased 2,3-BPG",
+                    "Increased H⁺ (decreased pH)",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Right shift (↓ affinity, ↑ O₂ unloading): ↑ temperature, ↑ 2,3-BPG, ↑ H⁺ (↓ pH, Bohr effect), ↑ CO₂. Left shift (↑ affinity, ↓ unloading): opposite conditions + CO, metHb, fetal Hb."
+            },
+            {
+                question: "The P50 value represents:",
+                options: [
+                    "O₂ saturation at PO₂ of 50 mmHg",
+                    "PO₂ at 50% O₂ saturation",
+                    "50% of maximum O₂ capacity",
+                    "Partial pressure of CO₂ at 50% saturation"
+                ],
+                correct: 1,
+                explanation: "P50 = PO₂ at which Hb is 50% saturated. Normal ~27 mmHg. Increased P50 = right shift (↓ affinity). Decreased P50 = left shift (↑ affinity)."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Add category-specific notes
+                let categoryNote = '';
+                if (index < 20) { // Body Fluids
+                    categoryNote = `<div class="peripheral-note">Body Fluids Compartments: This question covers fluid distribution, osmolality, Starling forces, and regulation.</div>`;
+                } else if (index < 40) { // Plasma Proteins
+                    categoryNote = `<div class="cranial-note">Plasma Proteins: This question covers albumin, globulins, transport proteins, and clinical correlations.</div>`;
+                } else { // Hemoglobin and Iron Metabolism
+                    categoryNote = `<div class="sacral-note">Hemoglobin & Iron Metabolism: This question covers hemoglobin structure/function, iron metabolism, and related disorders.</div>`;
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
